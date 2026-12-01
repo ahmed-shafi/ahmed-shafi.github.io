@@ -66,7 +66,7 @@ h1,h2,h3,h4{ text-wrap:balance; }
 
 /* hero: identity left, research map right */
 .hero{ padding-block:44px 36px; display:grid; gap:34px; }
-.hero > *, .cards > li, .inst-grid > *{ min-width:0; }
+.hero > *, .cards > li{ min-width:0; }
 html, body{ overflow-x:clip; }
 @media (min-width:840px){ .hero{ grid-template-columns:minmax(0,1fr) 310px; gap:56px; align-items:end; } }
 .eyebrow{ margin:0; font:700 11px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
@@ -126,13 +126,12 @@ hr.dbl{ border:0; margin:0; border-top:2px solid var(--ink); border-bottom:1px s
 .fold-body{ padding:0 16px 12px; border-top:1px solid var(--rule); }
 @media (max-width:560px){ .fold-cap{ display:none } }
 @media (prefers-reduced-motion: reduce){ .fold > summary::before{ transition:none } }
-.inst-grid{ display:grid; gap:0 36px; margin-top:0; }
-@media (min-width:720px){ .inst-grid{ grid-template-columns:repeat(2, 1fr); } .inst.wide, .inst.ewu{ grid-column:1 / -1; } .inst.ewu .people{ columns:2; column-gap:28px; } }
-@media (min-width:900px){ .inst-grid{ grid-template-columns:.85fr 1fr 2.1fr; } .inst.ewu{ grid-column:auto; } .inst.ewu .people{ column-gap:20px; } }
-.inst-stack{ display:grid; align-content:start; }
-.inst-stack .people li{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; }
-.inst-stack .people .ref{ margin-left:0; }
-.inst.ewu .people li{ white-space:nowrap; }
+.irow{ display:grid; grid-template-columns:230px 1fr; gap:4px 28px; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--rule); }
+.irow:last-child{ border-bottom:0; }
+.ihead h3{ margin:0; font:600 1.05rem/1.3 var(--serif); }
+.ihead .inst-note{ margin:1px 0 0; }
+.people.inline{ display:flex; flex-wrap:wrap; gap:4px 28px; margin:0; }
+@media (max-width:640px){ .irow{ grid-template-columns:1fr; gap:6px; } }
 .groups{ display:grid; gap:2px 36px; margin:2px 0 8px; }
 @media (min-width:640px){ .groups{ grid-template-columns:repeat(2, 1fr); } }
 @media (min-width:900px){ .groups{ grid-template-columns:repeat(3, 1fr); } }
@@ -142,8 +141,6 @@ hr.dbl{ border:0; margin:0; border-top:2px solid var(--ink); border-bottom:1px s
 .grp .ref{ margin-left:8px; }
 .grp h4 small{ font-weight:400; font-size:12px; color:var(--soft); margin-left:4px; }
 .grp .people{ margin:0 0 6px; }
-.inst{ padding:18px 0 4px; border-bottom:1px solid var(--rule); }
-.inst h3{ margin:0; font:600 1.05rem/1.3 var(--serif); }
 .inst-note{ margin:1px 0 8px; font-size:12.5px; color:var(--soft); }
 .people{ list-style:none; margin:0 0 10px; padding:0; }
 .people li{ font-size:14.5px; line-height:1.5; padding:2px 0; break-inside:avoid; }
@@ -322,41 +319,31 @@ footer{ padding-block:34px 60px; }
     <details class="fold" open>
       <summary><span class="fold-t">Faculty members</span><span class="fold-n">11</span></summary>
       <div class="fold-body">
-    <div class="inst-grid">
-      <div class="inst">
-        <h3>BUET</h3><p class="inst-note">Ph.D. supervisors and collaborators</p>
-        <ul class="people">
-          <li>M. Sohel Rahman <span class="ref"><b class="c1">i</b></span></li>
-          <li>Ch. Md. Rakin Haider <span class="ref"><b class="c1">i</b></span></li>
-          <li>A.B.M. Alim Al Islam <span class="ref"><b class="c1">i</b></span></li>
-        </ul>
-      </div>
-      <div class="inst-stack">
-      <div class="inst">
-        <h3>Jahangirnagar University</h3><p class="inst-note">supervisors</p>
-        <ul class="people">
-          <li>Mohammad Abu Yousuf</li>
-        </ul>
-      </div>
-      <div class="inst">
-        <h3>Qassim University</h3><p class="inst-note">Saudi Arabia</p>
-        <ul class="people">
-          <li>Muhammad Ali Nayeem <small>formerly BUET</small> <span class="ref"><b class="c2">ii</b> &middot; <b class="c3">iii</b></span></li>
-        </ul>
-      </div>
-      </div>
-      <div class="inst ewu">
-        <h3>East West University</h3><p class="inst-note">Colleagues</p>
-        <ul class="people">
-          <li>Md Sawkat Ali <span class="ref"><b class="c3">iii</b></span></li>
-          <li>Mohammad Manzurul Islam <span class="ref"><b class="c3">iii</b></span></li>
-          <li>Md Hasanul Ferdaus <span class="ref"><b class="c3">iii</b></span></li>
-          <li>Maheen Islam <span class="ref"><b class="c3">iii</b></span></li>
-          <li>Taskeed Jabid <span class="ref"><b class="c3">iii</b></span></li>
-          <li>Md Atiqur Rahman <span class="ref"><b class="c3">iii</b></span></li>
-        </ul>
-      </div>
-    </div>
+        <div class="rowlist">
+          <div class="irow"><div class="ihead"><h3>BUET</h3><p class="inst-note">Ph.D. supervisors and collaborators</p></div>
+            <ul class="people inline">
+              <li>M. Sohel Rahman <span class="ref"><b class="c1">i</b></span></li>
+              <li>Ch. Md. Rakin Haider <span class="ref"><b class="c1">i</b></span></li>
+              <li>A.B.M. Alim Al Islam <span class="ref"><b class="c1">i</b></span></li>
+            </ul></div>
+          <div class="irow"><div class="ihead"><h3>Jahangirnagar University</h3><p class="inst-note">supervisors</p></div>
+            <ul class="people inline">
+              <li>Mohammad Abu Yousuf</li>
+            </ul></div>
+          <div class="irow"><div class="ihead"><h3>Qassim University</h3><p class="inst-note">Saudi Arabia</p></div>
+            <ul class="people inline">
+              <li>Muhammad Ali Nayeem <small>formerly BUET</small> <span class="ref"><b class="c2">ii</b> &middot; <b class="c3">iii</b></span></li>
+            </ul></div>
+          <div class="irow"><div class="ihead"><h3>East West University</h3><p class="inst-note">Colleagues</p></div>
+            <ul class="people inline">
+              <li>Md Sawkat Ali <span class="ref"><b class="c3">iii</b></span></li>
+              <li>Mohammad Manzurul Islam <span class="ref"><b class="c3">iii</b></span></li>
+              <li>Md Hasanul Ferdaus <span class="ref"><b class="c3">iii</b></span></li>
+              <li>Maheen Islam <span class="ref"><b class="c3">iii</b></span></li>
+              <li>Taskeed Jabid <span class="ref"><b class="c3">iii</b></span></li>
+              <li>Md Atiqur Rahman <span class="ref"><b class="c3">iii</b></span></li>
+            </ul></div>
+        </div>
       </div>
     </details>
     <details class="fold">
