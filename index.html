@@ -1,0 +1,471 @@
+<title>Ahmed Abdal Shafi Rasel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ahmed Abdal Shafi Rasel — trustworthy and auditable machine learning, information geometry and sustainable computing. Active projects and collaborations.">
+<meta property="og:title" content="Ahmed Abdal Shafi Rasel">
+<meta property="og:description" content="Research map, active projects and collaborations.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231D5C4C'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F7F5F0'%3EAR%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151613" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Journal-masthead vernacular: warm paper · Source Serif 4 · Inter · pine accent · double rule.
+   The four research domains (i–iv) are the spine: hero map → project groups → collaborator marks. */
+:root{
+  --paper:#F7F5F0; --ink:#23211C; --soft:#6D685E; --rule:#DCD8CD;
+  --accent:#1D5C4C; --accent-deep:#153F34; --lift:#EFEBE1;
+  --c1:#1D5C4C; --c2:#3A4E8C; --c3:#8A5A00; --c4:#9C4A2F;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Inter", -apple-system, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#151613; --ink:#E9E6DE; --soft:#9B968B; --rule:#2C2E29;
+  --accent:#7CC5AA; --accent-deep:#A9DAC4; --lift:#1D1F1B; color-scheme:dark;
+  --c1:#7CC5AA; --c2:#9DB0F0; --c3:#E0B25C; --c4:#E8997C;
+}}
+:root[data-theme="dark"]{
+  --paper:#151613; --ink:#E9E6DE; --soft:#9B968B; --rule:#2C2E29;
+  --accent:#7CC5AA; --accent-deep:#A9DAC4; --lift:#1D1F1B; color-scheme:dark;
+  --c1:#7CC5AA; --c2:#9DB0F0; --c3:#E0B25C; --c4:#E8997C;
+}
+.c1{ --dc:var(--c1) } .c2{ --dc:var(--c2) } .c3{ --dc:var(--c3) } .c4{ --dc:var(--c4) }
+*{ box-sizing:border-box }
+html{ scroll-behavior:smooth }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:400 16px/1.65 var(--sans);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); background:var(--paper); z-index:10; }
+a{ color:var(--accent-deep); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:var(--rule); }
+a:hover{ text-decoration-color:var(--accent-deep); }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.wrap{ max-width:960px; margin:0 auto; }
+section{ scroll-margin-top:72px; }
+h1,h2,h3,h4{ text-wrap:balance; }
+
+/* masthead */
+.mast{ position:sticky; top:env(safe-area-inset-top, 0px); background:var(--paper); border-bottom:1px solid var(--rule); z-index:5; }
+.mast-in{ max-width:960px; margin:0 auto; display:flex; align-items:center; gap:22px; padding-block:12px; }
+.brand{ font:600 1rem/1.2 var(--serif); color:var(--ink); text-decoration:none; white-space:nowrap; }
+.nav{ min-width:0; display:flex; align-items:center; gap:18px; margin-left:auto; overflow-x:auto; scrollbar-width:none; white-space:nowrap;
+  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); padding-right:14px; }
+.nav::-webkit-scrollbar{ display:none }
+.nav a{ font:600 12px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--soft); text-decoration:none; padding-block:6px; }
+.nav a:hover, .nav a.active{ color:var(--accent-deep); }
+.nav a.active{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; text-decoration-color:var(--accent-deep); }
+.toggle{ flex:none; width:34px; height:34px; display:grid; place-items:center; background:none; border:1px solid var(--rule); border-radius:2px; color:var(--soft); cursor:pointer; padding:0; }
+.toggle:hover{ color:var(--accent-deep); border-color:var(--accent-deep); }
+@media (min-width:720px){ .nav{ -webkit-mask-image:none; mask-image:none; padding-right:0; } }
+@media (max-width:640px){ .brand{ display:none } }
+
+/* hero: identity left, research map right */
+.hero{ padding-block:44px 36px; display:grid; gap:34px; }
+.hero > *, .cards > li, .inst-grid > *{ min-width:0; }
+html, body{ overflow-x:clip; }
+@media (min-width:840px){ .hero{ grid-template-columns:minmax(0,1fr) 310px; gap:56px; align-items:end; } }
+.eyebrow{ margin:0; font:700 11px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
+.hero h1{ margin:.22em 0 .35em; font:600 clamp(2.2rem, 6.2vw, 3.3rem)/1.04 var(--serif); letter-spacing:-.012em; }
+.role{ margin:0 0 4px; font:italic 500 15.5px/1.5 var(--serif); color:var(--soft); }
+.role::before{ content:"—"; color:var(--accent); margin-right:10px; }
+.standfirst{ margin:20px 0 0; max-width:50ch; font:italic 500 clamp(1.12rem, 2.4vw, 1.3rem)/1.48 var(--serif); }
+.quick{ margin:16px 0 0; display:flex; gap:20px; flex-wrap:wrap; }
+.quick a{ font:600 13.5px/1 var(--sans); }
+
+.map{ border-top:2px solid var(--ink); }
+.map-h{ margin:10px 0 2px; font:700 11px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--soft); }
+.map ol{ list-style:none; margin:0; padding:0; }
+.map a{ display:grid; grid-template-columns:30px 1fr; gap:0 6px; padding:11px 0; border-bottom:1px solid var(--rule); text-decoration:none; color:var(--ink); }
+.map a:hover .mt{ color:var(--accent-deep); text-decoration:underline; text-decoration-color:var(--accent-deep); text-underline-offset:3px; }
+.dn{ font:italic 600 1.15rem/1.25 var(--serif); color:var(--dc, var(--accent)); }
+.mt{ font:600 14.5px/1.35 var(--sans); }
+.mc{ grid-column:2; font:400 12.5px/1.4 var(--sans); color:var(--soft); font-variant-numeric:tabular-nums; }
+
+hr.dbl{ border:0; margin:0; border-top:2px solid var(--ink); border-bottom:1px solid var(--ink); height:4px; opacity:.9; }
+
+/* sections */
+.sec{ padding-block:34px 8px; }
+.sec-head{ display:flex; align-items:baseline; gap:14px; border-top:1px solid var(--rule); padding-top:18px; }
+.sec-head .num{ font:italic 500 2.1rem/1 var(--serif); color:var(--accent); color:color-mix(in srgb, var(--accent) 55%, transparent); }
+.sec-head h2{ margin:0; font:600 1.45rem/1.2 var(--serif); }
+.note{ margin:14px 0 0; max-width:66ch; padding-left:14px; border-left:2px solid var(--rule); font-size:13.5px; line-height:1.55; color:var(--soft); }
+
+/* domain groups */
+.dg{ margin-top:30px; scroll-margin-top:72px; }
+.dg-head{ display:grid; grid-template-columns:30px 1fr; gap:0 6px; align-items:baseline; padding-bottom:10px; border-bottom:2px solid var(--dc, var(--ink)); }
+.dg-head .dn{ font-size:1.35rem; }
+.dg-head h3{ margin:0; font:600 1.15rem/1.3 var(--serif); }
+.dg-head p{ grid-column:2; margin:2px 0 0; font-size:14px; color:var(--soft); }
+.cards{ list-style:none; margin:0; padding:0; display:grid; gap:0 36px; }
+@media (min-width:720px){ .cards{ grid-template-columns:1fr 1fr; } }
+@media (min-width:900px){ .cards.three{ grid-template-columns:repeat(3, 1fr); } }
+.cards li{ padding:14px 0 15px; border-bottom:1px solid var(--rule); }
+.cards h4{ margin:0; font:600 1.02rem/1.35 var(--serif); }
+.cards p{ margin:4px 0 0; font-size:14.5px; line-height:1.55; }
+.cards .with{ margin-top:6px; font-size:12.5px; color:var(--soft); }
+.tag{ display:inline-block; margin-left:6px; vertical-align:2px; font:600 10px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent-deep); border:1px solid var(--rule); background:var(--lift); padding:4px 7px; border-radius:2px; white-space:nowrap; }
+.dg-sub{ margin:16px 0 0; font:700 10.5px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--soft); }
+.more{ margin:10px 0 0; font-size:13.5px; color:var(--soft); }
+
+/* collaborations */
+.inst-grid{ display:grid; gap:0 36px; margin-top:8px; }
+@media (min-width:720px){ .inst-grid{ grid-template-columns:repeat(2, 1fr); } .inst.wide, .inst.ewu{ grid-column:1 / -1; } .inst.ewu .people{ columns:2; column-gap:28px; } }
+@media (min-width:900px){ .inst-grid{ grid-template-columns:.85fr 1fr 2.1fr; } .inst.ewu{ grid-column:auto; } .inst.ewu .people{ column-gap:20px; } }
+.inst-stack{ display:grid; align-content:start; }
+.inst-stack .people li{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; }
+.inst-stack .people .ref{ margin-left:0; }
+.inst.ewu .people li{ white-space:nowrap; }
+.groups{ display:grid; gap:2px 36px; margin:10px 0 8px; }
+@media (min-width:640px){ .groups{ grid-template-columns:repeat(2, 1fr); } }
+@media (min-width:900px){ .groups{ grid-template-columns:repeat(3, 1fr); } }
+.grp{ padding:10px 0 6px; border-top:1px solid var(--rule); }
+.grp h4{ margin:0 0 4px; font:600 13px/1.4 var(--sans); }
+.grp .ref{ margin-left:8px; }
+.grp h4 small{ font-weight:400; font-size:12px; color:var(--soft); margin-left:4px; }
+.grp .people{ margin:0 0 6px; }
+.inst{ padding:18px 0 4px; border-bottom:1px solid var(--rule); }
+.inst h3{ margin:0; font:600 1.05rem/1.3 var(--serif); }
+.inst-note{ margin:1px 0 8px; font-size:12.5px; color:var(--soft); }
+.people{ list-style:none; margin:0 0 10px; padding:0; }
+.people li{ font-size:14.5px; line-height:1.5; padding:2px 0; break-inside:avoid; }
+.people small{ color:var(--soft); font-size:12.5px; }
+.ref{ margin-left:6px; font:italic 600 13px/1 var(--serif); color:var(--soft); white-space:nowrap; }
+.ref b{ font:inherit; color:var(--dc); }
+
+/* publications */
+.pub-group b{ font-family:var(--serif); font-style:italic; letter-spacing:0; text-transform:none; font-size:1.05em; color:var(--dc); }
+.pub-group{ margin:26px 0 0; font:700 11.5px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+.pubs{ list-style:none; margin:12px 0 0; padding:0; counter-reset:pub var(--start, 0); }
+.pubs li{ counter-increment:pub; position:relative; padding-left:2.9em; margin-bottom:14px; font-size:15px; line-height:1.55; }
+.pubs li::before{ content:"[" counter(pub, decimal-leading-zero) "]"; position:absolute; left:0; top:.18em; font-size:13px; color:var(--soft); font-variant-numeric:tabular-nums; }
+.pt{ font-family:var(--serif); font-weight:600; }
+.pub-meta{ margin:.2em 0 0; font-size:12.5px; color:var(--soft); }
+
+/* teaching & service */
+.trio{ display:grid; gap:18px 36px; margin-top:20px; }
+@media (min-width:720px){ .trio ul{ display:grid; grid-template-columns:1fr 1fr; gap:0 36px; } }
+.trio h3{ margin:0 0 6px; font:700 11.5px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+.trio ul{ list-style:none; margin:0; padding:0; }
+.trio li{ font-size:14.5px; line-height:1.5; padding:2px 0; }
+.trio li span{ font-variant-numeric:tabular-nums; color:var(--soft); margin-right:8px; }
+
+/* footer */
+footer{ padding-block:34px 60px; }
+.foot-row{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-top:20px; }
+.foot-name{ margin:0; font:600 1.05rem/1.4 var(--serif); }
+.foot-links{ display:flex; gap:18px; }
+.foot-links a{ font:600 13px/1 var(--sans); }
+.foot-line{ margin:6px 0 0; font-size:13px; color:var(--soft); }
+
+@media print{
+  .mast{ display:none!important }
+  body{ background:#fff; color:#111; }
+  a{ color:#111; text-decoration:none; }
+  .sec{ padding-block:16pt 4pt; }
+  .cards li, .people li, .pubs li{ break-inside:avoid; }
+}
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+.icon-sun{ display:none; } .icon-moon{ display:block; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .icon-sun{ display:block; }
+  :root:not([data-theme="light"]) .icon-moon{ display:none; }
+}
+:root[data-theme="dark"] .icon-sun{ display:block; }
+:root[data-theme="dark"] .icon-moon{ display:none; }
+</style>
+
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="#top">Ahmed Abdal Shafi Rasel</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#collaborations">Collaborations</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="toggle" id="theme-toggle" aria-label="Switch theme">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- ================= HERO + RESEARCH MAP ================= -->
+  <section class="hero" aria-label="Profile">
+    <div>
+      <p class="eyebrow">Academic Profile &middot; Dhaka, Bangladesh</p>
+      <h1>Ahmed Abdal Shafi Rasel</h1>
+      <p class="role">Senior Lecturer, Department of CSE, East West University</p>
+      <p class="role">Ph.D. student, Department of CSE, BUET &middot; supervised by M. Sohel Rahman and Ch. Md. Rakin Haider</p>
+      <p class="standfirst">Trustworthy, efficient machine learning, and the geometry behind it.</p>
+      <p class="quick">
+        <a href="https://scholar.google.com/citations?user=MOwG9S4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar &nearr;</a>
+        <a href="https://orcid.org/0009-0001-2728-6796" target="_blank" rel="noopener">ORCID &nearr;</a>
+        <a href="https://github.com/ahmed-shafi" target="_blank" rel="noopener">GitHub &nearr;</a>
+        <!-- Add when ready: <a href="mailto:ahmed.shafi@ewubd.edu">Email</a> -->
+      </p>
+    </div>
+
+    <nav class="map" aria-label="Research map">
+      <p class="map-h">Research map</p>
+      <ol>
+        <li><a class="c1" href="#d-trust"><span class="dn">i</span><span class="mt">Trustworthy and auditable machine learning</span><span class="mc" data-count="trust">7 projects</span></a></li>
+        <li><a class="c2" href="#d-geom"><span class="dn">ii</span><span class="mt">Information geometry</span><span class="mc" data-count="geom">2 projects</span></a></li>
+        <li><a class="c3" href="#d-green"><span class="dn">iii</span><span class="mt">Sustainable computing in practice</span><span class="mc" data-count="green">2 projects</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <hr class="dbl">
+
+  <!-- ================= 01 ACTIVE PROJECTS ================= -->
+  <section class="sec" id="projects">
+    <div class="sec-head"><span class="num">01</span><h2>Projects</h2></div>
+
+    <div class="dg c1" id="d-trust" data-domain="trust">
+      <div class="dg-head"><span class="dn">i</span><h3>Trustworthy and auditable machine learning</h3><p>Fairness, robustness and evidence-based systems: models whose behaviour can be checked.</p></div>
+      <p class="dg-sub">Ph.D. research</p>
+      <ul class="cards three">
+        <li><h4>Post-training fairness repair</h4>
+          <p>Repairing unfair trained neural networks without retraining them.</p>
+          <p class="with">With Ch. Md. Rakin Haider and M. Sohel Rahman</p></li>
+        <li><h4>Fairness and robustness in neural architecture search</h4>
+          <p>How architecture choice relates to fairness, robustness and interpretability on tabular data.</p>
+          <p class="with">With Ch. Md. Rakin Haider and M. Sohel Rahman</p></li>
+        <li><h4>Robustness of vision&ndash;language models</h4>
+          <p>How natural corruptions and adversarial attacks relate inside CLIP.</p>
+          <p class="with">With Ch. Md. Rakin Haider, A.B.M. Alim Al Islam and M. Sohel Rahman</p></li>
+      </ul>
+      <p class="dg-sub">With students and collaborators</p>
+      <ul class="cards">
+        <li><h4>Evidence-grounded verification of packaged food <span class="tag">Capstone</span></h4>
+          <p>Checking food labels against dietary rules and allergens, answering with cited evidence or abstaining when the evidence is insufficient.</p>
+          <p class="with">With Md. Muiz Ibn Hoque, Chowdhury Nafees Rayhan, Ahsan Kabir Santo and Naima Islam</p></li>
+        <li><h4>Fairness and robustness of machine learning models <span class="tag">Capstone</span></h4>
+          <p>Studying how fair and how robust machine learning models are in practice.</p>
+          <p class="with">With Mashrur Hasan, Mosabbir Ahmed, Toha Haque Onim and Abrar Bin Habib</p></li>
+        <li><h4>Chest-radiograph AI robustness</h4>
+          <p>How image-acquisition factors and equipment changes affect the reliability of chest-radiograph models.</p>
+          <p class="with">With Mohammad Abdul Kayyum</p></li>
+      </ul>
+      <p class="dg-sub">Completed capstones</p>
+      <ul class="cards">
+        <li class="done"><h4>Algorithmic fairness perceptions in the Global South <span class="tag">Completed</span></h4>
+          <p>How people judge algorithmic fairness in ride-sharing, beauty filters and LLMs; bilingual survey with open data. <a href="https://github.com/ahmed-shafi/fairness-perceptions-global-south" target="_blank" rel="noopener">Repository &nearr;</a></p>
+          <p class="with">With Ahmed Mustafa Amlan and Tasmim Shajahan Mim</p></li>
+        <li class="done"><h4>Hate and sarcasm detection in Bangla and English <span class="tag">Completed</span></h4>
+          <p>Classifying Bangla and English social-media text as hateful, sarcastic or neither, with an audit of what the data and results can support.</p>
+          <p class="with">With KM Iftekhar Uddin, Najmul Haque Majumder, Nelufa Yeasmin and Omar Faisal Shanto</p></li>
+      </ul>
+    </div>
+
+    <div class="dg c2" id="d-geom" data-domain="geom">
+      <div class="dg-head"><span class="dn">ii</span><h3>Information geometry</h3><p>What geometry can and cannot tell us about classifiers and their representations.</p></div>
+      <ul class="cards">
+        <li><h4>Geometry and certified robustness</h4>
+          <p>What geometry can and cannot certify about classifiers under input transformations.</p>
+          <p class="with">With Muhammad Ali Nayeem</p></li>
+        <li><h4>Geometry of learned representations</h4>
+          <p>When the curvature of a representation reflects what a network has learned.</p>
+          <p class="with">With Muhammad Ali Nayeem</p></li>
+      </ul>
+    </div>
+
+    <div class="dg c3" id="d-green" data-domain="green">
+      <div class="dg-head"><span class="dn">iii</span><h3>Sustainable computing in practice</h3><p>Efficient models, energy-aware buildings, and AI for agriculture and groundwater.</p></div>
+      <p class="dg-sub">Efficient and energy-aware computing</p>
+      <ul class="cards">
+        <li><h4>Compact models for sustainable edge AI <span class="tag">With students</span></h4>
+          <p>Whether designing small models from the start beats compressing large ones, judged on accuracy, size and energy use.</p>
+          <p class="with">With Abrar Hossain Zahin and Muhammad Ali Nayeem</p></li>
+        <li><h4>Building energy prediction <span class="tag">With students</span></h4>
+          <p>Leakage-aware benchmarking of models that predict building energy use.</p>
+          <p class="with">With Asfar Hossain Sitab, Parmita Hossain Simia and Md Moon Rahman Nayem</p></li>
+      </ul>
+      <p class="dg-sub">Agriculture and environment</p>
+      <ul class="cards">
+        <li><h4>Groundwater arsenic risk <span class="tag">With students</span></h4>
+          <p>Explainable spatial machine learning for arsenic risk in Bangladesh, with spatially honest validation.</p>
+          <p class="with">With Saleh Muhammad Tanvir, Masuk Ismam Nazif, Md. Mahruz Hasan and Abrar Hossain Zahin</p></li>
+      </ul>
+      <p class="more">Published open image datasets from this line of work are listed on <a href="https://scholar.google.com/citations?user=MOwG9S4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar &nearr;</a></p>
+    </div>
+
+  </section>
+
+  <!-- ================= 02 COLLABORATIONS ================= -->
+  <section class="sec" id="collaborations">
+    <div class="sec-head"><span class="num">02</span><h2>Collaborations</h2></div>
+    <p class="note">Numerals refer to the research map.</p>
+    <div class="inst-grid">
+      <div class="inst">
+        <h3>BUET</h3><p class="inst-note">Ph.D. supervisors and collaborators</p>
+        <ul class="people">
+          <li>M. Sohel Rahman <span class="ref"><b class="c1">i</b></span></li>
+          <li>Ch. Md. Rakin Haider <span class="ref"><b class="c1">i</b></span></li>
+          <li>A.B.M. Alim Al Islam <span class="ref"><b class="c1">i</b></span></li>
+        </ul>
+      </div>
+      <div class="inst-stack">
+      <div class="inst">
+        <h3>Jahangirnagar University</h3><p class="inst-note">Dhaka, Bangladesh</p>
+        <ul class="people">
+          <li>Mohammad Abu Yousuf <small>M.Sc. supervisor</small></li>
+        </ul>
+      </div>
+      <div class="inst">
+        <h3>Qassim University</h3><p class="inst-note">Saudi Arabia</p>
+        <ul class="people">
+          <li>Muhammad Ali Nayeem <small>formerly BUET</small> <span class="ref"><b class="c2">ii</b> &middot; <b class="c3">iii</b></span></li>
+        </ul>
+      </div>
+      </div>
+      <div class="inst ewu">
+        <h3>East West University</h3><p class="inst-note">Colleagues</p>
+        <ul class="people">
+          <li>Md Sawkat Ali <span class="ref"><b class="c3">iii</b></span></li>
+          <li>Mohammad Manzurul Islam <span class="ref"><b class="c3">iii</b></span></li>
+          <li>Md Hasanul Ferdaus <span class="ref"><b class="c3">iii</b></span></li>
+          <li>Maheen Islam <span class="ref"><b class="c3">iii</b></span></li>
+          <li>Taskeed Jabid <span class="ref"><b class="c3">iii</b></span></li>
+          <li>Md Atiqur Rahman <span class="ref"><b class="c3">iii</b></span></li>
+        </ul>
+      </div>
+      <div class="inst wide">
+        <h3>Students, East West University</h3><p class="inst-note">Capstone and research students, by group</p>
+        <div class="groups">
+          <div class="grp"><h4>Research students <span class="ref"><b class="c1">i</b> &middot; <b class="c3">iii</b></span></h4>
+            <ul class="people">
+              <li>Abrar Hossain Zahin <small>edge AI, arsenic risk</small></li>
+              <li>Asfar Hossain Sitab <small>building energy</small></li>
+              <li>Parmita Hossain Simia <small>building energy</small></li>
+              <li>Md Moon Rahman Nayem <small>building energy</small></li>
+              <li>Masuk Ismam Nazif <small>arsenic risk</small></li>
+              <li>Mohammad Abdul Kayyum <small>chest radiographs</small></li>
+            </ul></div>
+          <div class="grp"><h4>Capstone &middot; fairness perceptions <small>completed</small> <span class="ref"><b class="c1">i</b></span></h4>
+            <ul class="people">
+              <li>Ahmed Mustafa Amlan</li>
+              <li>Tasmim Shajahan Mim</li>
+            </ul></div>
+          <div class="grp"><h4>Capstone &middot; hate and sarcasm <small>completed</small> <span class="ref"><b class="c1">i</b></span></h4>
+            <ul class="people">
+              <li>KM Iftekhar Uddin</li>
+              <li>Najmul Haque Majumder</li>
+              <li>Nelufa Yeasmin</li>
+              <li>Omar Faisal Shanto</li>
+            </ul></div>
+          <div class="grp"><h4>Capstone &middot; food-label verification <span class="ref"><b class="c1">i</b></span></h4>
+            <ul class="people">
+              <li>Md. Muiz Ibn Hoque</li>
+              <li>Chowdhury Nafees Rayhan</li>
+              <li>Ahsan Kabir Santo</li>
+              <li>Naima Islam</li>
+            </ul></div>
+          <div class="grp"><h4>Capstone &middot; fairness and robustness <span class="ref"><b class="c1">i</b></span></h4>
+            <ul class="people">
+              <li>Mashrur Hasan</li>
+              <li>Mosabbir Ahmed</li>
+              <li>Toha Haque Onim</li>
+              <li>Abrar Bin Habib</li>
+            </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 TEACHING & SERVICE ================= -->
+  <section class="sec" id="teaching">
+    <div class="sec-head"><span class="num">03</span><h2>Teaching</h2></div>
+    <div class="trio">
+      <div>
+        <ul>
+          <li><span>CSE 106</span>Discrete Mathematics</li>
+          <li><span>CSE 207</span>Data Structures</li>
+          <li><span>CSE 246</span>Algorithms</li>
+          <li><span>CSE 407</span>Green Computing</li>        </ul></div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER / CONTACT ================= -->
+  <footer id="contact">
+    <hr class="dbl">
+    <div class="foot-row">
+      <div>
+        <p class="foot-name">Ahmed Abdal Shafi Rasel</p>
+        <p class="foot-line">Department of CSE, East West University &middot; Dhaka, Bangladesh</p>
+        <p class="foot-line">Last updated December 2026</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://scholar.google.com/citations?user=MOwG9S4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a>
+        <a href="https://orcid.org/0009-0001-2728-6796" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://github.com/ahmed-shafi" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  // theme
+  var KEY = "aasr-theme";
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  function isDark(){
+    var t = root.getAttribute("data-theme");
+    if (t === "dark") return true;
+    if (t === "light") return false;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label(){ btn.setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme"); }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+  label();
+  btn.addEventListener("click", function(){
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    label();
+  });
+
+  // counts come from the lists themselves, so the hero and map never drift from the content
+  function n(sel){ return document.querySelectorAll(sel).length; }
+  function plural(k, w){ return k + " " + w + (k === 1 ? "" : "s"); }
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var d = el.getAttribute("data-count");
+    var p = n('.dg[data-domain="' + d + '"] .cards li:not(.done)');
+    var done = n('.dg[data-domain="' + d + '"] .cards li.done');
+    var pub = n('.pubs[data-domain="' + d + '"] li');
+    el.textContent = plural(p, "active project") + (done ? " · " + done + " completed" : "") + (pub ? " · " + pub + " published" : "");
+  });
+
+  // scrollspy
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  var byId = {};
+  links.forEach(function(a){ byId[a.getAttribute("href").slice(1)] = a; });
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting && byId[en.target.id]) {
+        links.forEach(function(a){ a.classList.remove("active"); a.removeAttribute("aria-current"); });
+        byId[en.target.id].classList.add("active");
+        byId[en.target.id].setAttribute("aria-current", "true");
+      }
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  Object.keys(byId).forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+})();
+</script>
