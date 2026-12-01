@@ -128,6 +128,7 @@ hr.dbl{ border:0; margin:0; border-top:2px solid var(--ink); border-bottom:1px s
 .fold-body{ padding:0 16px 12px; border-top:1px solid var(--rule); }
 @media (max-width:560px){ .fold-cap{ display:none } }
 @media (prefers-reduced-motion: reduce){ .fold > summary::before{ transition:none } }
+.faculty{ margin-top:6px; }
 .irow{ display:grid; grid-template-columns:230px 1fr; gap:4px 28px; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--rule); }
 .irow:last-child{ border-bottom:0; }
 .ihead h3{ margin:0; font:600 1.05rem/1.3 var(--serif); }
@@ -325,9 +326,7 @@ footer{ padding-block:34px 60px; }
   <section class="sec" id="collaborations">
     <div class="sec-head"><span class="num">02</span><h2>Collaborations</h2></div>
     <p class="note">Numerals refer to the research map.</p>
-    <details class="fold" open>
-      <summary><span class="fold-t">Faculty members</span><span class="fold-n">11</span></summary>
-      <div class="fold-body">
+    <div class="faculty">
         <div class="rowlist">
           <div class="irow"><div class="ihead"><h3>BUET</h3><p class="inst-note">Ph.D. supervisors and collaborators</p></div>
             <ul class="people inline">
@@ -353,57 +352,7 @@ footer{ padding-block:34px 60px; }
               <li>Taskeed Jabid <span class="ref"><b class="c3">iii</b></span></li>
             </ul></div>
         </div>
-      </div>
-    </details>
-    <details class="fold">
-      <summary><span class="fold-t">Students</span><span class="fold-n">20</span><span class="fold-cap">East West University &middot; by group</span></summary>
-      <div class="fold-body">
-        <div class="groups">
-          <div class="grp"><h4>Research students <span class="ref"><b class="c1">i</b> &middot; <b class="c3">iii</b></span></h4>
-            <ul class="people">
-              <li>Abrar Hossain Zahin <small>edge AI, arsenic risk</small></li>
-              <li>Asfar Hossain Sitab <small>building energy</small></li>
-              <li>Parmita Hossain Simia <small>building energy</small></li>
-              <li>Md Moon Rahman Nayem <small>building energy</small></li>
-              <li>Masuk Ismam Nazif <small>arsenic risk</small></li>
-              <li>Mohammad Abdul Kayyum <small>chest radiographs</small></li>
-            </ul></div>
-          <div class="grp"><h4>Capstone &middot; fairness perceptions <small>completed</small> <span class="ref"><b class="c1">i</b></span></h4>
-            <ul class="people">
-              <li>Ahmed Mustafa Amlan</li>
-              <li>Tasmim Shajahan Mim</li>
-            </ul></div>
-          <div class="grp"><h4>Capstone &middot; hate and sarcasm <small>completed</small> <span class="ref"><b class="c1">i</b></span></h4>
-            <ul class="people">
-              <li>KM Iftekhar Uddin</li>
-              <li>Najmul Haque Majumder</li>
-              <li>Nelufa Yeasmin</li>
-              <li>Omar Faisal Shanto</li>
-            </ul></div>
-          <div class="grp"><h4>Capstone &middot; AI-generated code detection <small>completed</small> <span class="ref"><b class="c1">i</b></span></h4>
-            <ul class="people">
-              <li>Abdul Halim Israt</li>
-              <li>Naeemul Islam</li>
-              <li>Sheikh Hasan Bin Bakhtiar</li>
-              <li>Tawhid Hasan</li>
-            </ul></div>
-          <div class="grp"><h4>Capstone &middot; food-label verification <span class="ref"><b class="c1">i</b></span></h4>
-            <ul class="people">
-              <li>Md. Muiz Ibn Hoque</li>
-              <li>Chowdhury Nafees Rayhan</li>
-              <li>Ahsan Kabir Santo</li>
-              <li>Naima Islam</li>
-            </ul></div>
-          <div class="grp"><h4>Capstone &middot; fairness and robustness <span class="ref"><b class="c1">i</b></span></h4>
-            <ul class="people">
-              <li>Mashrur Hasan</li>
-              <li>Mosabbir Ahmed</li>
-              <li>Toha Haque Onim</li>
-              <li>Abrar Bin Habib</li>
-            </ul></div>
-        </div>
-      </div>
-    </details>
+    </div>
   </section>
 
   <!-- ================= 04 TEACHING & SERVICE ================= -->
