@@ -114,17 +114,30 @@ hr.dbl{ border:0; margin:0; border-top:2px solid var(--ink); border-bottom:1px s
 .more{ margin:10px 0 0; font-size:13.5px; color:var(--soft); }
 
 /* collaborations */
-.inst-grid{ display:grid; gap:0 36px; margin-top:8px; }
+.fold{ margin-top:18px; border:1px solid var(--rule); border-radius:3px; }
+.fold > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:13px 16px; }
+.fold > summary::-webkit-details-marker{ display:none }
+.fold > summary::before{ content:""; flex:none; width:7px; height:7px; margin:0 3px 2px 2px; border-right:2px solid var(--soft); border-bottom:2px solid var(--soft); transform:rotate(-45deg); transition:transform .15s; }
+.fold[open] > summary::before{ transform:rotate(45deg); margin-bottom:4px; }
+.fold > summary:hover{ background:var(--lift); }
+.fold-t{ font:600 1.1rem/1.3 var(--serif); }
+.fold-n{ font:600 11.5px/1 var(--sans); color:var(--soft); border:1px solid var(--rule); background:var(--lift); padding:4px 8px; border-radius:2px; font-variant-numeric:tabular-nums; }
+.fold-cap{ margin-left:auto; font:400 12.5px/1.4 var(--sans); color:var(--soft); text-align:right; }
+.fold-body{ padding:0 16px 12px; border-top:1px solid var(--rule); }
+@media (max-width:560px){ .fold-cap{ display:none } }
+@media (prefers-reduced-motion: reduce){ .fold > summary::before{ transition:none } }
+.inst-grid{ display:grid; gap:0 36px; margin-top:0; }
 @media (min-width:720px){ .inst-grid{ grid-template-columns:repeat(2, 1fr); } .inst.wide, .inst.ewu{ grid-column:1 / -1; } .inst.ewu .people{ columns:2; column-gap:28px; } }
 @media (min-width:900px){ .inst-grid{ grid-template-columns:.85fr 1fr 2.1fr; } .inst.ewu{ grid-column:auto; } .inst.ewu .people{ column-gap:20px; } }
 .inst-stack{ display:grid; align-content:start; }
 .inst-stack .people li{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; }
 .inst-stack .people .ref{ margin-left:0; }
 .inst.ewu .people li{ white-space:nowrap; }
-.groups{ display:grid; gap:2px 36px; margin:10px 0 8px; }
+.groups{ display:grid; gap:2px 36px; margin:2px 0 8px; }
 @media (min-width:640px){ .groups{ grid-template-columns:repeat(2, 1fr); } }
 @media (min-width:900px){ .groups{ grid-template-columns:repeat(3, 1fr); } }
-.grp{ padding:10px 0 6px; border-top:1px solid var(--rule); }
+.grp{ padding:12px 0 6px; border-top:1px solid var(--rule); }
+.groups .grp:nth-child(-n+3){ border-top:0; }
 .grp h4{ margin:0 0 4px; font:600 13px/1.4 var(--sans); }
 .grp .ref{ margin-left:8px; }
 .grp h4 small{ font-weight:400; font-size:12px; color:var(--soft); margin-left:4px; }
@@ -306,6 +319,9 @@ footer{ padding-block:34px 60px; }
   <section class="sec" id="collaborations">
     <div class="sec-head"><span class="num">02</span><h2>Collaborations</h2></div>
     <p class="note">Numerals refer to the research map.</p>
+    <details class="fold" open>
+      <summary><span class="fold-t">Faculty members</span><span class="fold-n">11</span></summary>
+      <div class="fold-body">
     <div class="inst-grid">
       <div class="inst">
         <h3>BUET</h3><p class="inst-note">Ph.D. supervisors and collaborators</p>
@@ -340,8 +356,12 @@ footer{ padding-block:34px 60px; }
           <li>Md Atiqur Rahman <span class="ref"><b class="c3">iii</b></span></li>
         </ul>
       </div>
-      <div class="inst wide">
-        <h3>Students, East West University</h3><p class="inst-note">Capstone and research students, by group</p>
+    </div>
+      </div>
+    </details>
+    <details class="fold">
+      <summary><span class="fold-t">Students</span><span class="fold-n">20</span><span class="fold-cap">East West University &middot; by group</span></summary>
+      <div class="fold-body">
         <div class="groups">
           <div class="grp"><h4>Research students <span class="ref"><b class="c1">i</b> &middot; <b class="c3">iii</b></span></h4>
             <ul class="people">
@@ -380,7 +400,7 @@ footer{ padding-block:34px 60px; }
             </ul></div>
         </div>
       </div>
-    </div>
+    </details>
   </section>
 
   <!-- ================= 04 TEACHING & SERVICE ================= -->
@@ -448,6 +468,20 @@ footer{ padding-block:34px 60px; }
     var done = n('.dg[data-domain="' + d + '"] .cards li.done');
     var pub = n('.pubs[data-domain="' + d + '"] li');
     el.textContent = plural(p, "active project") + (done ? " · " + done + " completed" : "") + (pub ? " · " + pub + " published" : "");
+  });
+
+  // folder counts come from the lists; print always shows everything
+  document.querySelectorAll(".fold").forEach(function(f){
+    var c = f.querySelector(".fold-n");
+    if (c) c.textContent = f.querySelectorAll(".people li").length;
+  });
+  var wasOpen = [];
+  window.addEventListener("beforeprint", function(){
+    wasOpen = [];
+    document.querySelectorAll(".fold").forEach(function(f){ wasOpen.push(f.open); f.open = true; });
+  });
+  window.addEventListener("afterprint", function(){
+    document.querySelectorAll(".fold").forEach(function(f, i){ f.open = !!wasOpen[i]; });
   });
 
   // scrollspy
