@@ -110,6 +110,8 @@ hr.dbl{ border:0; margin:0; border-top:2px solid var(--ink); border-bottom:1px s
 .cards .with{ margin-top:6px; font-size:12.5px; color:var(--soft); }
 .tag{ display:inline-block; margin-left:6px; vertical-align:2px; font:600 10px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase;
   color:var(--accent-deep); border:1px solid var(--rule); background:var(--lift); padding:4px 7px; border-radius:2px; white-space:nowrap; }
+.tag.acc{ color:var(--dc, var(--accent-deep)); border-color:currentColor; background:transparent; }
+.tag.pub{ color:var(--paper); background:var(--dc, var(--accent)); border-color:var(--dc, var(--accent)); }
 .dg-sub{ margin:16px 0 0; font:700 10.5px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--soft); }
 .more{ margin:10px 0 0; font-size:13.5px; color:var(--soft); }
 
@@ -280,12 +282,16 @@ footer{ padding-block:34px 60px; }
 
     <div class="dg c2" id="d-geom" data-domain="geom">
       <div class="dg-head"><span class="dn">ii</span><h3>Information geometry</h3><p>What geometry can and cannot tell us about classifiers and their representations.</p></div>
+      <p class="dg-sub">In progress</p>
       <ul class="cards">
-        <li><h4>Geometry and certified robustness</h4>
-          <p>What geometry can and cannot certify about classifiers under input transformations. <a href="https://github.com/ahmed-shafi/fisher-rao-certification" target="_blank" rel="noopener">Repository &nearr;</a></p>
-          <p class="with">With Muhammad Ali Nayeem</p></li>
         <li><h4>Geometry of learned representations</h4>
           <p>When the curvature of a representation reflects what a network has learned.</p>
+          <p class="with">With Muhammad Ali Nayeem</p></li>
+      </ul>
+      <p class="dg-sub">Accepted</p>
+      <ul class="cards">
+        <li class="acc"><h4>Geometry and certified robustness <span class="tag acc">Accepted</span></h4>
+          <p>What geometry can and cannot certify about classifiers under input transformations. <a href="https://github.com/ahmed-shafi/fisher-rao-certification" target="_blank" rel="noopener">Repository &nearr;</a></p>
           <p class="with">With Muhammad Ali Nayeem</p></li>
       </ul>
     </div>
@@ -450,11 +456,14 @@ footer{ padding-block:34px 60px; }
   function n(sel){ return document.querySelectorAll(sel).length; }
   function plural(k, w){ return k + " " + w + (k === 1 ? "" : "s"); }
   document.querySelectorAll("[data-count]").forEach(function(el){
-    var d = el.getAttribute("data-count");
-    var p = n('.dg[data-domain="' + d + '"] .cards li:not(.done)');
-    var done = n('.dg[data-domain="' + d + '"] .cards li.done');
-    var pub = n('.pubs[data-domain="' + d + '"] li');
-    el.textContent = plural(p, "active project") + (done ? " · " + done + " completed" : "") + (pub ? " · " + pub + " published" : "");
+    var d = '.dg[data-domain="' + el.getAttribute("data-count") + '"] .cards li';
+    var active = n(d + ":not(.done):not(.acc):not(.pub)");
+    var parts = [plural(active, "active project")];
+    [["done", "completed"], ["acc", "accepted"], ["pub", "published"]].forEach(function(st){
+      var k = n(d + "." + st[0]);
+      if (k) parts.push(k + " " + st[1]);
+    });
+    el.textContent = parts.join(" · ");
   });
 
   // folder counts come from the lists; print always shows everything
